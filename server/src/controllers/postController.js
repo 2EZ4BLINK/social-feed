@@ -1,5 +1,6 @@
 import {
   createPost,
+  deletePost,
   fetchPostById,
   fetchPosts,
   updatePost,
@@ -85,6 +86,37 @@ export const editPost = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed to update post",
+    });
+  }
+};
+
+export const removePost = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { user_id } = req.body;
+
+    const existingPost = await fetchPostById(id);
+
+    if (!existingPost) {
+      return res.status(404).json({
+        message: "Post not found",
+      });
+    }
+
+    if (existingPost.user_id !== user_id) {
+      return res.status(403).json({
+        message: "You are not allowed to delete this post",
+      });
+    }
+
+    await deletePost(id);
+
+    res.status(200).json({
+      message: "Post deleted successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete post",
     });
   }
 };

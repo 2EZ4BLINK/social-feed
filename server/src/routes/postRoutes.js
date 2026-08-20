@@ -4,6 +4,7 @@ import {
   editPost,
   getPostById,
   getPosts,
+  removePost,
 } from "../controllers/postController.js";
 import { validatePost } from "../middleware/validatePost.js";
 
@@ -14,5 +15,7 @@ router.get("/:id", getPostById);
 
 router.post("/", validatePost, addPost);
 router.patch("/:id", editPost);
+
+router.delete("/:id", removePost);
 
 export default router;

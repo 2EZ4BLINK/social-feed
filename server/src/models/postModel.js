@@ -29,3 +29,9 @@ export const updatePost = async (id, content) => {
 
   return result;
 };
+
+export const deletePost = async (id) => {
+  const [result] = await db.query("DELETE FROM posts WHERE id = ?", [id]);
+
+  return result;
+};
