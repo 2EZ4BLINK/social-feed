@@ -20,3 +20,12 @@ export const fetchPostById = async (id) => {
 
   return rows[0];
 };
+
+export const updatePost = async (id, content) => {
+  const [result] = await db.query("UPDATE posts SET content = ? WHERE id = ?", [
+    content,
+    id,
+  ]);
+
+  return result;
+};
