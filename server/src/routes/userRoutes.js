@@ -4,6 +4,7 @@ import {
   getUsers,
   getUserById,
   editUser,
+  removeUser,
 } from "../controllers/userController.js";
 import {
   validateUser,
@@ -17,5 +18,7 @@ router.get("/:id", getUserById);
 
 router.post("/", validateUser, addUser);
 router.patch("/:id", validateUserUpdate, editUser);
+
+router.delete("/:id", removeUser);
 
 export default router;

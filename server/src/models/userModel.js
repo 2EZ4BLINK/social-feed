@@ -29,3 +29,9 @@ export const updateUser = async (id, name, email) => {
 
   return result;
 };
+
+export const deleteUser = async (id) => {
+  const [result] = await db.query("DELETE FROM users WHERE id = ?", [id]);
+
+  return result;
+};

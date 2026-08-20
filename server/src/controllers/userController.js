@@ -3,6 +3,7 @@ import {
   fetchUsers,
   fetchUserById,
   updateUser,
+  deleteUser,
 } from "../models/userModel.js";
 
 export const addUser = async (req, res) => {
@@ -10,16 +11,6 @@ export const addUser = async (req, res) => {
     const { name, email } = req.body;
 
     const result = await createUser(name, email);
-
-    // result:  ResultSetHeader {
-    //   fieldCount: 0,
-    //   affectedRows: 1,
-    //   insertId: 2,
-    //   info: '',
-    //   serverStatus: 2,
-    //   warningStatus: 0,
-    //   changedRows: 0
-    // }
 
     res.status(201).json({
       message: "User created successfully",
@@ -93,6 +84,27 @@ export const editUser = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed to update user",
+    });
+  }
+};
+
+export const removeUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await deleteUser(id);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Successfully deleted user",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete user",
     });
   }
 };
