@@ -8,3 +8,15 @@ export const createUser = async (name, email) => {
 
   return result;
 };
+
+export const fetchUsers = async () => {
+  const [rows] = await db.query("SELECT * FROM users");
+
+  return rows;
+};
+
+export const fetchUserById = async (id) => {
+  const [rows] = await db.query("SELECT * FROM users WHERE id = ?", [id]);
+
+  return rows[0];
+};

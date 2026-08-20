@@ -1,4 +1,4 @@
-import { createUser } from "../models/userModel.js";
+import { createUser, fetchUsers, fetchUserById } from "../models/userModel.js";
 
 export const addUser = async (req, res) => {
   try {
@@ -23,8 +23,44 @@ export const addUser = async (req, res) => {
       email,
     });
   } catch (error) {
-    req.status(500).json({
+    res.status(500).json({
       message: "Failed to create user",
+    });
+  }
+};
+
+export const getUsers = async (req, res) => {
+  try {
+    const result = await fetchUsers();
+
+    res.status(200).json({
+      data: result,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed getting users",
+    });
+  }
+};
+
+export const getUserById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const result = await fetchUserById(id);
+
+    if (!result) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      data: result,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed getting user",
     });
   }
 };
