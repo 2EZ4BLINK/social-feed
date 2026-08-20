@@ -15,8 +15,6 @@ export const addUser = async (req, res) => {
     res.status(201).json({
       message: "User created successfully",
       id: result.insertId,
-      name,
-      email,
     });
   } catch (error) {
     res.status(500).json({

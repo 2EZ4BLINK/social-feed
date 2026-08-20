@@ -8,3 +8,15 @@ export const createPost = async (userId, content) => {
 
   return result;
 };
+
+export const fetchPosts = async () => {
+  const [rows] = await db.query("SELECT * FROM posts ORDER BY created_at DESC");
+
+  return rows;
+};
+
+export const fetchPostById = async (id) => {
+  const [rows] = await db.query("SELECT * FROM posts WHERE id = ?", [id]);
+
+  return rows[0];
+};
