@@ -1,4 +1,9 @@
-import { createUser, fetchUsers, fetchUserById } from "../models/userModel.js";
+import {
+  createUser,
+  fetchUsers,
+  fetchUserById,
+  updateUser,
+} from "../models/userModel.js";
 
 export const addUser = async (req, res) => {
   try {
@@ -61,6 +66,33 @@ export const getUserById = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed getting user",
+    });
+  }
+};
+
+export const editUser = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const existingUser = await fetchUserById(id);
+
+    if (!existingUser) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
+    const name = req.body.name ?? existingUser.name;
+    const email = req.body.email ?? existingUser.email;
+
+    await updateUser(id, name, email);
+
+    res.status(200).json({
+      message: "User updated successfully",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update user",
     });
   }
 };

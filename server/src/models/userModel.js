@@ -20,3 +20,12 @@ export const fetchUserById = async (id) => {
 
   return rows[0];
 };
+
+export const updateUser = async (id, name, email) => {
+  const [result] = await db.query(
+    "UPDATE users SET name = ?, email = ? WHERE id = ?",
+    [name, email, id],
+  );
+
+  return result;
+};
