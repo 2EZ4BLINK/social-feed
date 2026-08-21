@@ -9,6 +9,12 @@ export const createPost = async (userId, content) => {
   return result;
 };
 
+export const fetchUserById = async (id) => {
+  const [rows] = await db.query("SELECT * FROM users WHERE id = ?", [id]);
+
+  return rows[0];
+};
+
 export const fetchPosts = async (limit, offset) => {
   const [rows] = await db.query(
     `

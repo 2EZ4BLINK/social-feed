@@ -3,6 +3,7 @@ import {
   deletePost,
   fetchPostById,
   fetchPosts,
+  fetchUserById,
   getPostCount,
   updatePost,
 } from "../models/postModel.js";
