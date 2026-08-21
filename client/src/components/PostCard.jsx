@@ -62,10 +62,10 @@ const PostCard = ({ post, onPostRefetch }) => {
   };
 
   return (
-    <div>
+    <div className="post-card">
       <h3>{post.author_name}</h3>
 
-      {error && <p>{error}</p>}
+      {error && <p className="form-error">{error}</p>}
 
       {isEditing ? (
         <>
@@ -74,24 +74,27 @@ const PostCard = ({ post, onPostRefetch }) => {
             onChange={(e) => setContent(e.target.value)}
           />
 
-          <button onClick={handleUpdate}>Save</button>
+          <div className="post-actions">
+            <button onClick={handleUpdate}>Save</button>
 
-          <button
-            onClick={() => {
-              setContent(post.content);
-              setIsEditing(false);
-            }}
-          >
-            Cancel
-          </button>
+            <button
+              onClick={() => {
+                setContent(post.content);
+                setIsEditing(false);
+              }}
+            >
+              Cancel
+            </button>
+          </div>
         </>
       ) : (
         <>
           <p>{post.content}</p>
 
-          <button onClick={() => setIsEditing(true)}>Edit</button>
-
-          <button onClick={handleDelete}>Delete</button>
+          <div className="post-actions">
+            <button onClick={() => setIsEditing(true)}>Edit</button>
+            <button onClick={handleDelete}>Delete</button>
+          </div>
         </>
       )}
     </div>

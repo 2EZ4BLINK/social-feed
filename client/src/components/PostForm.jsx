@@ -41,21 +41,25 @@ const PostForm = ({ onPostRefetch, users }) => {
   };
 
   return (
-    <form onSubmit={onSubmitForm}>
+    <form className="post-form" onSubmit={onSubmitForm}>
       <select value={userId} onChange={(e) => setUserId(e.target.value)}>
         <option value="">Select a user</option>
+
         {users.map((user) => (
           <option key={user.id} value={user.id}>
             {user.name}
           </option>
         ))}
       </select>
+
       <textarea
         placeholder="What's on your mind?"
         value={content}
         onChange={(e) => setContent(e.target.value)}
       />
-      {error && <p>{error}</p>}
+
+      {error && <p className="form-error">{error}</p>}
+
       <button type="submit" disabled={loading}>
         {loading ? "Posting..." : "Post"}
       </button>

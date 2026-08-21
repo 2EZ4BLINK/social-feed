@@ -1,4 +1,203 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: "Roboto Mono", monospace;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.feed {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.feed h1 {
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-size: 40px;
+}
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.post-form select,
+.post-form textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  background: white;
+}
+
+.post-form select:focus,
+.post-form textarea:focus,
+.post-card textarea:focus {
+  outline: 2px solid #d1d5db;
+  border-color: #9ca3af;
+}
+
+.post-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.post-form button {
+  align-self: flex-start;
+}
+
+.post-card {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 16px;
+
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.post-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.post-card p {
+  margin-top: 0;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.post-card textarea {
+  display: block;
+
+  width: 100%;
+  max-width: 100%;
+  min-height: 100px;
+
+  padding: 10px 12px;
+  margin-bottom: 12px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  resize: vertical;
+}
+
+.post-form button,
+.post-card button,
+.pagination button {
+  padding: 8px 14px;
+
+  border: 1px solid #ccc;
+  border-radius: 6px;
+
+  background: white;
+  color: #1f2937;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #f0f0f0;
+  border-color: #aaa;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.post-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.form-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.loading-state,
+.error-state,
+.empty-state {
+  padding: 40px;
+  text-align: center;
+}
+
+.error-state {
+  color: #b91c1c;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 24px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 12px;
+  }
+
+  .feed h1 {
+    font-size: 32px;
+  }
+
+  .post-form,
+  .post-card {
+    padding: 16px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
 }
