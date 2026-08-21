@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const PostForm = ({ onPostRefetch }) => {
+const PostForm = ({ onPostRefetch, users }) => {
   const [userId, setUserId] = useState("");
   const [content, setContent] = useState("");
 
@@ -26,7 +26,7 @@ const PostForm = ({ onPostRefetch }) => {
       });
 
       if (!response.ok) {
-        throw new Error("Failed to create posts");
+        throw new Error("Failed to create post");
       }
 
       await onPostRefetch();
@@ -40,22 +40,16 @@ const PostForm = ({ onPostRefetch }) => {
     }
   };
 
-  if (loading) {
-    return <p>Loading posts...</p>;
-  }
-
-  if (error) {
-    return <p>{error}</p>;
-  }
-
   return (
     <form onSubmit={onSubmitForm}>
-      <input
-        type="number"
-        placeholder="User ID"
-        value={userId}
-        onChange={(e) => setUserId(e.target.value)}
-      />
+      <select value={userId} onChange={(e) => setUserId(e.target.value)}>
+        <option value="">Select a user</option>
+        {users.map((user) => (
+          <option key={user.id} value={user.id}>
+            {user.name}
+          </option>
+        ))}
+      </select>
       <textarea
         placeholder="What's on your mind?"
         value={content}
@@ -64,7 +58,7 @@ const PostForm = ({ onPostRefetch }) => {
       {error && <p>{error}</p>}
       <button type="submit" disabled={loading}>
         {loading ? "Posting..." : "Post"}
-      </button>{" "}
+      </button>
     </form>
   );
 };

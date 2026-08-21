@@ -1,10 +1,13 @@
 import { useState } from "react";
 import PostCard from "./components/PostCard";
-import { usePosts } from "./hooks/usePosts";
 import PostForm from "./components/PostForm";
+import { usePosts } from "./hooks/usePosts";
+import { useUsers } from "./hooks/useUsers";
 
 const App = () => {
   const [page, setPage] = useState(1);
+
+  const { users } = useUsers();
 
   const limit = 10;
 
@@ -12,6 +15,8 @@ const App = () => {
     page,
     limit,
   );
+
+  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   if (loading) {
     return <p>Loading posts...</p>;
@@ -21,29 +26,47 @@ const App = () => {
     return <p>{error}</p>;
   }
 
-  if (posts.length === 0) {
-    return <p>No posts yet.</p>;
-  }
-
-  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
-
   return (
     <div>
       <h1>Social Feed</h1>
 
-      <PostForm onPostRefetch={fetchPosts} />
+      <PostForm onPostRefetch={fetchPosts} users={users} />
 
-      {posts.map((post) => (
-        <PostCard key={post.id} post={post} onPostRefetch={fetchPosts} />
-      ))}
+      {posts.length === 0 ? (
+        <p>No posts yet.</p>
+      ) : (
+        posts.map((post) => (
+          <PostCard key={post.id} post={post} onPostRefetch={fetchPosts} />
+        ))
+      )}
 
-      <div>
-        {pages.map((pageNumber) => (
-          <button key={pageNumber} onClick={() => setPage(pageNumber)}>
-            {pageNumber}
+      {totalPages > 0 && (
+        <div>
+          <button
+            onClick={() => setPage((currentPage) => currentPage - 1)}
+            disabled={page === 1}
+          >
+            Previous
           </button>
-        ))}
-      </div>
+
+          {pages.map((pageNumber) => (
+            <button
+              key={pageNumber}
+              onClick={() => setPage(pageNumber)}
+              disabled={page === pageNumber}
+            >
+              {pageNumber}
+            </button>
+          ))}
+
+          <button
+            onClick={() => setPage((currentPage) => currentPage + 1)}
+            disabled={page === totalPages}
+          >
+            Next
+          </button>
+        </div>
+      )}
     </div>
   );
 };
