@@ -1,13 +1,17 @@
 import { useState } from "react";
 import PostCard from "./components/PostCard";
 import { usePosts } from "./hooks/usePosts";
+import PostForm from "./components/PostForm";
 
 const App = () => {
   const [page, setPage] = useState(1);
 
   const limit = 10;
 
-  const { posts, loading, error, totalPages } = usePosts(page, limit);
+  const { posts, loading, error, totalPages, fetchPosts } = usePosts(
+    page,
+    limit,
+  );
 
   if (loading) {
     return <p>Loading posts...</p>;
@@ -27,8 +31,10 @@ const App = () => {
     <div>
       <h1>Social Feed</h1>
 
+      <PostForm onPostRefetch={fetchPosts} />
+
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard key={post.id} post={post} onPostRefetch={fetchPosts} />
       ))}
 
       <div>
