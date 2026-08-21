@@ -3,9 +3,12 @@ import { useState } from "react";
 const PostCard = ({ post, onPostRefetch }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(post.content);
+  const [error, setError] = useState("");
 
   const handleUpdate = async () => {
     try {
+      setError("");
+
       const response = await fetch(
         `http://localhost:3000/api/posts/${post.id}`,
         {
@@ -27,12 +30,14 @@ const PostCard = ({ post, onPostRefetch }) => {
       setIsEditing(false);
       await onPostRefetch();
     } catch (error) {
-      console.error(error);
+      setError(error.message);
     }
   };
 
   const handleDelete = async () => {
     try {
+      setError("");
+
       const response = await fetch(
         `http://localhost:3000/api/posts/${post.id}`,
         {
@@ -52,13 +57,15 @@ const PostCard = ({ post, onPostRefetch }) => {
 
       await onPostRefetch();
     } catch (error) {
-      console.error(error);
+      setError(error.message);
     }
   };
 
   return (
     <div>
       <h3>{post.author_name}</h3>
+
+      {error && <p>{error}</p>}
 
       {isEditing ? (
         <>
@@ -69,7 +76,14 @@ const PostCard = ({ post, onPostRefetch }) => {
 
           <button onClick={handleUpdate}>Save</button>
 
-          <button onClick={() => setIsEditing(false)}>Cancel</button>
+          <button
+            onClick={() => {
+              setContent(post.content);
+              setIsEditing(false);
+            }}
+          >
+            Cancel
+          </button>
         </>
       ) : (
         <>
