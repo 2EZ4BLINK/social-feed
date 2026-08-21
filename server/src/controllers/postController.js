@@ -11,6 +11,14 @@ export const addPost = async (req, res) => {
   try {
     const { user_id, content } = req.body;
 
+    const user = await fetchUserById(user_id);
+
+    if (!user) {
+      return res.status(404).json({
+        message: "User not found",
+      });
+    }
+
     const result = await createPost(user_id, content);
 
     res.status(201).json({
@@ -28,6 +36,17 @@ export const getPosts = async (req, res) => {
   try {
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 10;
+
+    if (
+      !Number.isInteger(page) ||
+      !Number.isInteger(limit) ||
+      page < 1 ||
+      limit < 1
+    ) {
+      return res.status(400).json({
+        message: "Page and limit must be positive integers.",
+      });
+    }
 
     const offset = (page - 1) * limit;
 
@@ -47,7 +66,7 @@ export const getPosts = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({
-      message: error,
+      message: "Failed to get posts",
     });
   }
 };
