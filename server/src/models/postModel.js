@@ -9,10 +9,33 @@ export const createPost = async (userId, content) => {
   return result;
 };
 
-export const fetchPosts = async () => {
-  const [rows] = await db.query("SELECT * FROM posts ORDER BY created_at DESC");
+export const fetchPosts = async (limit, offset) => {
+  const [rows] = await db.query(
+    `
+        SELECT
+            p.id,
+            p.user_id,
+            p.content,
+            p.created_at,
+            p.updated_at,
+            u.name AS author_name
+        FROM posts AS p
+        LEFT JOIN users AS u
+        ON p.user_id = u.id
+        ORDER BY p.created_at DESC
+        LIMIT ?
+        OFFSET ?
+    `,
+    [limit, offset],
+  );
 
   return rows;
+};
+
+export const getPostCount = async () => {
+  const [rows] = await db.query("SELECT COUNT(*) AS total FROM posts");
+
+  return rows[0].total;
 };
 
 export const fetchPostById = async (id) => {
