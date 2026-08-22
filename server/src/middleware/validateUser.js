@@ -1,18 +1,22 @@
 export const validateUser = (req, res, next) => {
-  const { name, email } = req.body;
+  const { name, email, password } = req.body;
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (typeof name !== "string" || typeof email !== "string") {
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof password !== "string"
+  ) {
     return res.status(400).json({
-      message: "Name and email must be strings.",
+      message: "Name, email, and password must be strings.",
     });
   }
 
-  const trimmedName = name?.trim();
-  const trimmedEmail = email?.trim();
+  const trimmedName = name.trim();
+  const trimmedEmail = email.trim();
 
-  if (!trimmedName || !trimmedEmail) {
+  if (!trimmedName || !trimmedEmail || !password) {
     return res.status(400).json({
       message: "All fields are required.",
     });
@@ -21,6 +25,12 @@ export const validateUser = (req, res, next) => {
   if (!emailRegex.test(trimmedEmail)) {
     return res.status(400).json({
       message: "Invalid email format.",
+    });
+  }
+
+  if (password.length < 8) {
+    return res.status(400).json({
+      message: "Password must be at least 8 characters.",
     });
   }
 

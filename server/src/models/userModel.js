@@ -1,9 +1,9 @@
 import db from "../config/db.js";
 
-export const createUser = async (name, email) => {
+export const createUser = async (name, email, hashedPassword) => {
   const [result] = await db.query(
-    "INSERT INTO users (name, email) VALUES (?,?)",
-    [name, email],
+    "INSERT INTO users (name, email, password) VALUES (?,?,?)",
+    [name, email, hashedPassword],
   );
 
   return result;

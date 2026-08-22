@@ -6,10 +6,11 @@ import {
   deleteUser,
   getUserByEmail,
 } from "../models/userModel.js";
+import bcrypt from "bcrypt";
 
 export const addUser = async (req, res) => {
   try {
-    const { name, email } = req.body;
+    const { name, email, password } = req.body;
 
     const existingUser = await getUserByEmail(email);
 
@@ -19,7 +20,9 @@ export const addUser = async (req, res) => {
       });
     }
 
-    const result = await createUser(name, email);
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const result = await createUser(name, email, hashedPassword);
 
     res.status(201).json({
       message: "User created successfully",
