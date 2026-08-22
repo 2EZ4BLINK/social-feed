@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getPosts } from "../services/postService";
 
 export const usePosts = (page, limit) => {
   const [posts, setPosts] = useState([]);
@@ -10,15 +11,7 @@ export const usePosts = (page, limit) => {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        `http://localhost:3000/api/posts?page=${page}&limit=${limit}`,
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to fetch posts");
-      }
-
-      const data = await response.json();
+      const data = await getPosts(page, limit);
 
       setPosts(data.data);
       setTotalPages(data.pagination.totalPages);

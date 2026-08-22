@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPost } from "../services/postService";
 
 const PostForm = ({ onPostRefetch, users }) => {
   const [userId, setUserId] = useState("");
@@ -14,21 +15,7 @@ const PostForm = ({ onPostRefetch, users }) => {
       setLoading(true);
       setError("");
 
-      const response = await fetch(`http://localhost:3000/api/posts`, {
-        method: "POST",
-        headers: {
-          "Content-type": "application/json",
-        },
-        body: JSON.stringify({
-          user_id: userId,
-          content,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to create post");
-      }
-
+      await createPost(userId, content);
       await onPostRefetch();
 
       setUserId("");

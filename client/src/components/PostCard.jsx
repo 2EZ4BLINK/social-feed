@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { deletePost, updatePost } from "../services/postService";
 
 const PostCard = ({ post, onPostRefetch }) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -9,23 +10,7 @@ const PostCard = ({ post, onPostRefetch }) => {
     try {
       setError("");
 
-      const response = await fetch(
-        `http://localhost:3000/api/posts/${post.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            user_id: post.user_id,
-            content,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to update post");
-      }
+      await updatePost(post.id, post.user_id, content);
 
       setIsEditing(false);
       await onPostRefetch();
@@ -38,22 +23,7 @@ const PostCard = ({ post, onPostRefetch }) => {
     try {
       setError("");
 
-      const response = await fetch(
-        `http://localhost:3000/api/posts/${post.id}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            user_id: post.user_id,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error("Failed to delete post");
-      }
+      await deletePost(post.id, post.user_id);
 
       await onPostRefetch();
     } catch (error) {
