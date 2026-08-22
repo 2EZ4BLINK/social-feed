@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getUsers } from "../services/userService";
 
 export const useUsers = () => {
   const [users, setUsers] = useState([]);
@@ -6,15 +7,10 @@ export const useUsers = () => {
 
   const fetchUsers = async () => {
     try {
-      const response = await fetch(`http://localhost:3000/api/users`);
+      const data = await getUsers();
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch users");
-      }
-
-      const userData = await response.json();
-
-      setUsers(userData.data);
+      setUsers(data.data);
+      setError("");
     } catch (error) {
       setError(error.message);
     }
