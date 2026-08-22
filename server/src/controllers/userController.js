@@ -4,11 +4,20 @@ import {
   fetchUserById,
   updateUser,
   deleteUser,
+  getUserByEmail,
 } from "../models/userModel.js";
 
 export const addUser = async (req, res) => {
   try {
     const { name, email } = req.body;
+
+    const existingUser = await getUserByEmail(email);
+
+    if (existingUser) {
+      return res.status(409).json({
+        message: "Email already exists",
+      });
+    }
 
     const result = await createUser(name, email);
 
