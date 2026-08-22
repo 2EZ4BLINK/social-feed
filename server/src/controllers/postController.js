@@ -13,7 +13,7 @@ export const addPost = async (req, res) => {
     const userId = req.user.id;
     const { content } = req.body;
 
-    const user = await fetchUserById(user_id);
+    const user = await fetchUserById(userId);
 
     if (!user) {
       return res.status(404).json({
