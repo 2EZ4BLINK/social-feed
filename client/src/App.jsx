@@ -4,10 +4,13 @@ import PostForm from "./components/PostForm";
 import { usePosts } from "./hooks/usePosts";
 import LoginForm from "./components/LoginForm";
 import { jwtDecode } from "jwt-decode";
+import RegisterForm from "./components/RegisterForm";
 
 const App = () => {
   const [page, setPage] = useState(1);
   const [token, setToken] = useState("");
+  const [showRegister, setShowRegister] = useState(false);
+
   const currentUser = token ? jwtDecode(token) : null;
 
   const limit = 10;
@@ -28,7 +31,14 @@ const App = () => {
   }
 
   if (!token) {
-    return <LoginForm onLogin={setToken} />;
+    return showRegister ? (
+      <RegisterForm onShowLogin={() => setShowRegister(false)} />
+    ) : (
+      <LoginForm
+        onLogin={setToken}
+        onShowRegister={() => setShowRegister(true)}
+      />
+    );
   }
 
   const handleLogout = () => {
@@ -38,8 +48,12 @@ const App = () => {
   return (
     <main className="app">
       <div className="feed">
-        <button onClick={handleLogout}>Logout</button>
-        <h1>Social Feed</h1>
+        <div className="feed-header">
+          <h1 className="social">Social Feed</h1>
+          <button onClick={handleLogout} className="logout-button">
+            Logout
+          </button>
+        </div>
 
         <PostForm onPostRefetch={fetchPosts} token={token} />
 
@@ -52,7 +66,7 @@ const App = () => {
               post={post}
               onPostRefetch={fetchPosts}
               token={token}
-              currentUserId={currentUser}
+              currentUserId={currentUser.id}
             />
           ))
         )}

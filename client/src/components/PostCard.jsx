@@ -31,6 +31,9 @@ const PostCard = ({ post, onPostRefetch, token, currentUserId }) => {
     }
   };
 
+  console.log("currentUserId: ", currentUserId);
+  console.log("post.user_id : ", post.user_id);
+
   return (
     <div className="post-card">
       <h3>{post.author_name}</h3>

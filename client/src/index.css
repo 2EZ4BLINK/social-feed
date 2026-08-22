@@ -4,27 +4,64 @@
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
-  min-height: 100%;
+html {
+  font-family: "Roboto Mono", monospace;
 }
 
 body {
   margin: 0;
-  font-family: "Roboto Mono", monospace;
+  min-width: 320px;
+  min-height: 100vh;
   background: #f3f4f6;
   color: #1f2937;
 }
 
 button,
+input,
 select,
 textarea {
   font: inherit;
 }
 
 button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  background: #1f2937;
+  color: white;
   cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  color: #1f2937;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6b7280;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
 }
 
 .app {
@@ -40,58 +77,36 @@ button {
 
 .feed h1 {
   margin-top: 0;
+  margin-bottom: 0;
+}
+
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 24px;
-  font-size: 40px;
+}
+
+.social {
+  text-wrap: nowrap;
 }
 
 .post-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
-
   width: 100%;
   padding: 20px;
-  margin-bottom: 20px;
-
+  margin-bottom: 16px;
   background: white;
   border: 1px solid #ddd;
   border-radius: 10px;
-}
-
-.post-form select,
-.post-form textarea {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  padding: 10px 12px;
-
-  border: 1px solid #ccc;
-  border-radius: 6px;
-
-  background: white;
-}
-
-.post-form select:focus,
-.post-form textarea:focus,
-.post-card textarea:focus {
-  outline: 2px solid #d1d5db;
-  border-color: #9ca3af;
-}
-
-.post-form textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-.post-form button {
-  align-self: flex-start;
 }
 
 .post-card {
   width: 100%;
   padding: 20px;
   margin-bottom: 16px;
-
   background: white;
   border: 1px solid #ddd;
   border-radius: 10px;
@@ -100,61 +115,28 @@ button {
 .post-card h3 {
   margin-top: 0;
   margin-bottom: 10px;
-  font-size: 18px;
 }
 
 .post-card p {
-  margin-top: 0;
-  margin-bottom: 16px;
-  line-height: 1.5;
   overflow-wrap: anywhere;
 }
 
 .post-card textarea {
-  display: block;
-
-  width: 100%;
-  max-width: 100%;
-  min-height: 100px;
-
-  padding: 10px 12px;
   margin-bottom: 12px;
-
-  border: 1px solid #ccc;
-  border-radius: 6px;
-
-  resize: vertical;
-}
-
-.post-form button,
-.post-card button,
-.pagination button {
-  padding: 8px 14px;
-
-  border: 1px solid #ccc;
-  border-radius: 6px;
-
-  background: white;
-  color: #1f2937;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-button:hover:not(:disabled) {
-  background: #f0f0f0;
-  border-color: #aaa;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 .post-actions {
   display: flex;
   gap: 8px;
+  margin-top: 12px;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
 }
 
 .form-error {
@@ -163,24 +145,70 @@ button:disabled {
   font-size: 14px;
 }
 
-.loading-state,
-.error-state,
+.form-success {
+  margin: 0;
+  color: #15803d;
+  font-size: 14px;
+}
+
 .empty-state {
-  padding: 40px;
+  padding: 30px;
   text-align: center;
 }
 
-.error-state {
-  color: #b91c1c;
-}
-
-.pagination {
+.auth-page {
   display: flex;
   justify-content: center;
-  gap: 8px;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
 
-  margin-top: 24px;
-  margin-bottom: 40px;
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.auth-form h1 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.auth-form input {
+  width: 100%;
+}
+
+.auth-form > button {
+  width: 100%;
+}
+
+.auth-switch {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  padding: 0;
+  background: transparent;
+  color: #1f2937;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.auth-switch button:hover:not(:disabled) {
+  opacity: 0.6;
+}
+
+.logout-button {
+  max-height: 50px;
 }
 
 @media (max-width: 600px) {
@@ -188,16 +216,16 @@ button:disabled {
     padding: 20px 12px;
   }
 
-  .feed h1 {
-    font-size: 32px;
-  }
-
   .post-form,
   .post-card {
     padding: 16px;
   }
 
-  .pagination {
+  .auth-form {
+    padding: 24px 18px;
+  }
+
+  .post-actions {
     flex-wrap: wrap;
   }
 }
