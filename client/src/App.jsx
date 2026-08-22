@@ -2,12 +2,13 @@ import { useState } from "react";
 import PostCard from "./components/PostCard";
 import PostForm from "./components/PostForm";
 import { usePosts } from "./hooks/usePosts";
-import { useUsers } from "./hooks/useUsers";
+import LoginForm from "./components/LoginForm";
+import { jwtDecode } from "jwt-decode";
 
 const App = () => {
   const [page, setPage] = useState(1);
-
-  const { users } = useUsers();
+  const [token, setToken] = useState("");
+  const currentUser = token ? jwtDecode(token) : null;
 
   const limit = 10;
 
@@ -26,18 +27,33 @@ const App = () => {
     return <p className="error-state">{error}</p>;
   }
 
+  if (!token) {
+    return <LoginForm onLogin={setToken} />;
+  }
+
+  const handleLogout = () => {
+    setToken("");
+  };
+
   return (
     <main className="app">
       <div className="feed">
+        <button onClick={handleLogout}>Logout</button>
         <h1>Social Feed</h1>
 
-        <PostForm onPostRefetch={fetchPosts} users={users} />
+        <PostForm onPostRefetch={fetchPosts} token={token} />
 
         {posts.length === 0 ? (
           <p className="empty-state">No posts yet.</p>
         ) : (
           posts.map((post) => (
-            <PostCard key={post.id} post={post} onPostRefetch={fetchPosts} />
+            <PostCard
+              key={post.id}
+              post={post}
+              onPostRefetch={fetchPosts}
+              token={token}
+              currentUserId={currentUser}
+            />
           ))
         )}
 

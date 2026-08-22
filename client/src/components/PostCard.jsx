@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { deletePost, updatePost } from "../services/postService";
 
-const PostCard = ({ post, onPostRefetch }) => {
+const PostCard = ({ post, onPostRefetch, token, currentUserId }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [content, setContent] = useState(post.content);
   const [error, setError] = useState("");
@@ -10,7 +10,7 @@ const PostCard = ({ post, onPostRefetch }) => {
     try {
       setError("");
 
-      await updatePost(post.id, post.user_id, content);
+      await updatePost(post.id, content, token);
 
       setIsEditing(false);
       await onPostRefetch();
@@ -23,7 +23,7 @@ const PostCard = ({ post, onPostRefetch }) => {
     try {
       setError("");
 
-      await deletePost(post.id, post.user_id);
+      await deletePost(post.id, token);
 
       await onPostRefetch();
     } catch (error) {
@@ -61,10 +61,12 @@ const PostCard = ({ post, onPostRefetch }) => {
         <>
           <p>{post.content}</p>
 
-          <div className="post-actions">
-            <button onClick={() => setIsEditing(true)}>Edit</button>
-            <button onClick={handleDelete}>Delete</button>
-          </div>
+          {currentUserId === post.user_id && (
+            <div className="post-actions">
+              <button onClick={() => setIsEditing(true)}>Edit</button>
+              <button onClick={handleDelete}>Delete</button>
+            </div>
+          )}
         </>
       )}
     </div>

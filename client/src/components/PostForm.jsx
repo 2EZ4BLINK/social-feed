@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { createPost } from "../services/postService";
 
-const PostForm = ({ onPostRefetch, users }) => {
-  const [userId, setUserId] = useState("");
+const PostForm = ({ onPostRefetch, users, token }) => {
   const [content, setContent] = useState("");
 
   const [loading, setLoading] = useState(false);
@@ -15,10 +14,9 @@ const PostForm = ({ onPostRefetch, users }) => {
       setLoading(true);
       setError("");
 
-      await createPost(userId, content);
+      await createPost(content, token);
       await onPostRefetch();
 
-      setUserId("");
       setContent("");
     } catch (error) {
       setError(error.message);
@@ -29,16 +27,6 @@ const PostForm = ({ onPostRefetch, users }) => {
 
   return (
     <form className="post-form" onSubmit={onSubmitForm}>
-      <select value={userId} onChange={(e) => setUserId(e.target.value)}>
-        <option value="">Select a user</option>
-
-        {users.map((user) => (
-          <option key={user.id} value={user.id}>
-            {user.name}
-          </option>
-        ))}
-      </select>
-
       <textarea
         placeholder="What's on your mind?"
         value={content}
