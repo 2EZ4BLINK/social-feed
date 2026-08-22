@@ -1,11 +1,5 @@
 export const validatePost = (req, res, next) => {
-  const { user_id, content } = req.body;
-
-  if (!Number.isInteger(Number(user_id)) || Number(user_id) < 1) {
-    return res.status(400).json({
-      message: "User ID must be a positive integer.",
-    });
-  }
+  const { content } = req.body;
 
   if (typeof content !== "string") {
     return res.status(400).json({
@@ -21,7 +15,6 @@ export const validatePost = (req, res, next) => {
     });
   }
 
-  req.body.user_id = Number(user_id);
   req.body.content = trimmedContent;
 
   next();

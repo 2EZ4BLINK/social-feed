@@ -10,7 +10,8 @@ import { fetchUserById } from "../models/userModel.js";
 
 export const addPost = async (req, res) => {
   try {
-    const { user_id, content } = req.body;
+    const userId = req.user.id;
+    const { content } = req.body;
 
     const user = await fetchUserById(user_id);
 
@@ -20,7 +21,7 @@ export const addPost = async (req, res) => {
       });
     }
 
-    const result = await createPost(user_id, content);
+    const result = await createPost(userId, content);
 
     res.status(201).json({
       message: "Post created successfully",
@@ -97,7 +98,8 @@ export const getPostById = async (req, res) => {
 export const editPost = async (req, res) => {
   try {
     const { id } = req.params;
-    const { user_id, content } = req.body;
+    const userId = req.user.id;
+    const { content } = req.body;
 
     const existingPost = await fetchPostById(id);
 
@@ -107,7 +109,7 @@ export const editPost = async (req, res) => {
       });
     }
 
-    if (existingPost.user_id !== user_id) {
+    if (existingPost.user_id !== userId) {
       return res.status(403).json({
         message: "You are not allowed to update this post",
       });
@@ -128,7 +130,7 @@ export const editPost = async (req, res) => {
 export const removePost = async (req, res) => {
   try {
     const { id } = req.params;
-    const { user_id } = req.body;
+    const userId = req.user.id;
 
     const existingPost = await fetchPostById(id);
 
@@ -138,7 +140,7 @@ export const removePost = async (req, res) => {
       });
     }
 
-    if (existingPost.user_id !== user_id) {
+    if (existingPost.user_id !== userId) {
       return res.status(403).json({
         message: "You are not allowed to delete this post",
       });
