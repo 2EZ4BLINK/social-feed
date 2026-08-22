@@ -3,10 +3,10 @@ import {
   deletePost,
   fetchPostById,
   fetchPosts,
-  fetchUserById,
   getPostCount,
   updatePost,
 } from "../models/postModel.js";
+import { fetchUserById } from "../models/userModel.js";
 
 export const addPost = async (req, res) => {
   try {
@@ -35,8 +35,8 @@ export const addPost = async (req, res) => {
 
 export const getPosts = async (req, res) => {
   try {
-    const page = Number(req.query.page) || 1;
-    const limit = Number(req.query.limit) || 10;
+    const page = req.query.page ? Number(req.query.page) : 1;
+    const limit = req.query.limit ? Number(req.query.limit) : 10;
 
     if (
       !Number.isInteger(page) ||

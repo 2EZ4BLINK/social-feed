@@ -83,6 +83,16 @@ export const editUser = async (req, res) => {
     const name = req.body.name ?? existingUser.name;
     const email = req.body.email ?? existingUser.email;
 
+    if (email !== existingUser.email) {
+      const userWithEmail = await getUserByEmail(email);
+
+      if (userWithEmail) {
+        return res.status(409).json({
+          message: "Email already exists",
+        });
+      }
+    }
+
     await updateUser(id, name, email);
 
     res.status(200).json({
