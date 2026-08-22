@@ -3,9 +3,9 @@ export const validatePost = (req, res, next) => {
 
   const trimmedContent = content?.trim();
 
-  if (!user_id || !trimmedContent) {
+  if (!Number.isInteger(Number(user_id)) || Number(user_id) < 1) {
     return res.status(400).json({
-      message: "User ID and content are required.",
+      message: "User ID must be a positive integer.",
     });
   }
 

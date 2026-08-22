@@ -1,11 +1,16 @@
 export const validateUser = (req, res, next) => {
   const { name, email } = req.body;
+
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (typeof name !== "string" || typeof email !== "string") {
+    return res.status(400).json({
+      message: "Name and email must be strings.",
+    });
+  }
+
   const trimmedName = name?.trim();
   const trimmedEmail = email?.trim();
-
-  req.body.name = trimmedName;
-  req.body.email = trimmedEmail;
 
   if (!trimmedName || !trimmedEmail) {
     return res.status(400).json({
@@ -18,6 +23,9 @@ export const validateUser = (req, res, next) => {
       message: "Invalid email format.",
     });
   }
+
+  req.body.name = trimmedName;
+  req.body.email = trimmedEmail;
 
   next();
 };
@@ -34,6 +42,12 @@ export const validateUserUpdate = (req, res, next) => {
   }
 
   if (name !== undefined) {
+    if (typeof name !== "string") {
+      return res.status(400).json({
+        message: "Name must be a string.",
+      });
+    }
+
     const trimmedName = name.trim();
 
     if (!trimmedName) {
@@ -46,6 +60,12 @@ export const validateUserUpdate = (req, res, next) => {
   }
 
   if (email !== undefined) {
+    if (typeof email !== "string") {
+      return res.status(400).json({
+        message: "Email must be a string.",
+      });
+    }
+
     const trimmedEmail = email.trim();
 
     if (!emailRegex.test(trimmedEmail)) {
