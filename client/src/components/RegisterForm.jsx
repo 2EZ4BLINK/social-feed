@@ -24,6 +24,7 @@ const RegisterForm = ({ onShowLogin }) => {
       setName("");
       setEmail("");
       setPassword("");
+      onShowLogin();
     } catch (error) {
       setError(error.message);
     } finally {
