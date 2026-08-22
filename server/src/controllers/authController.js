@@ -9,7 +9,7 @@ export const loginUser = async (req, res) => {
     const user = await getUserByEmail(email);
 
     if (!user) {
-      res.status(404).json({
+      return res.status(401).json({
         messgae: "User not found",
       });
     }
